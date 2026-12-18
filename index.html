@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRIT: Geometry-Regularized In-Context Transfer of Character and Camera Motion</title>
+  <meta name="description" content="GRIT brings explicit human pose and camera trajectory supervision into in-context video motion transfer with zero geometric conditioning or overhead at inference.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="GRIT Home">
+        <img src="assets/logo.svg" alt="GRIT" height="27">
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#showcase" data-nav="showcase">Showcase</a>
+        <a href="#abstract" data-nav="abstract">Overview</a>
+        <a href="#comparisons" data-nav="comparisons">Comparisons</a>
+        <a href="#method" data-nav="method">Method</a>
+        <a href="#dataset" data-nav="dataset">Dataset</a>
+        <a href="#experiments" data-nav="experiments">Results</a>
+        <a href="#bibtex" data-nav="bibtex">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Header -->
+    <section class="hero">
+      <div class="wrap-wide">
+        <!-- PLACEHOLDER: Replace once arXiv preprint is public -->
+        <span class="hero-kicker">Preprint · arXiv Coming Soon</span>
+
+        <h1>
+          <span class="accent">GRIT</span>: Geometry-Regularized In-Context Transfer of Character and Camera Motion
+        </h1>
+
+        <div class="hero-authors">
+          <div class="author-list">
+            <span>Zeming Liu<sup>1,2,3</sup></span>
+            <span>Haoxue Wu<sup>2</sup></span>
+            <span>Jie Ma<sup>2</sup></span>
+            <span>Jun Liang<sup>2</sup></span>
+            <span>Chuhua Xian<sup>1,†</sup></span>
+            <span>Shengfeng He<sup>3,†</sup></span>
+            <span>Jing Li<sup>2</sup></span>
+          </div>
+          <div class="affil-list">
+            <span><sup>1</sup>South China University of Technology</span>
+            <span><sup>2</sup>Orange Team, Moku Lab, HUJING Digital Media & Entertainment Group</span>
+            <span><sup>3</sup>Singapore Management University</span>
+          </div>
+          <div class="author-note"><sup>†</sup>Corresponding authors</div>
+        </div>
+
+        <div class="hero-actions">
+          <!-- Temporary local PDF link; replace with arXiv URL once online -->
+          <a class="pill-btn primary" href="assets/GRIT_preprint.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Paper</span>
+            <span class="sub">PDF</span>
+          </a>
+
+          <a class="pill-btn" href="https://github.com/Orange-3DV-Team/GRIT" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+            <span>Code</span>
+            <span class="sub">Soon</span>
+          </a>
+
+          <!-- PLACEHOLDER: Replace href with GRIT-Bench link -->
+          <a class="pill-btn" href="#dataset">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V9"/><path d="M18 17V6"/></svg>
+            <span>GRIT-Dataset</span>
+            <span class="sub">Soon</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Standalone Showcase (8 Curated Cases) -->
+    <section id="showcase" class="sec-hero-stage">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Showcase</h2>
+            <p class="sec-desc">End-to-end character and camera motion transfer driven purely by a reference image and raw RGB video.</p>
+          </div>
+          <div class="controls">
+            <div class="seg" role="group" aria-label="Showcase playback speed">
+              <button type="button" data-sc-rate="0.5">0.5×</button>
+              <button type="button" class="active" data-sc-rate="1">1×</button>
+            </div>
+            <div class="seg" role="group" aria-label="Showcase layout">
+              <button id="scViewFocus" class="active" type="button">Focus</button>
+              <button id="scViewAll" type="button">All</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Focus View -->
+        <div id="scFocusWrap">
+          <div class="stage-card">
+            <div class="stage-top">
+              <h3 id="scTitle"></h3>
+              <div class="stage-nav">
+                <span id="scCount" class="stage-idx">01 / 08</span>
+                <button id="scPrev" class="icon-btn" type="button" aria-label="Previous showcase">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button id="scNext" class="icon-btn" type="button" aria-label="Next showcase">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="video-grid cols-3">
+              <div class="tile">
+                <div class="tile-media"><img id="scRefImg" alt="Reference image"></div>
+                <div class="tile-foot"><span>Reference Image</span><span class="tile-cond">Target Identity</span></div>
+              </div>
+              <div class="tile">
+                <div class="tile-media"><video id="scDriving" muted playsinline preload="auto"></video></div>
+                <div class="tile-foot"><span>Driving Video</span><span class="tile-cond">Raw RGB</span></div>
+              </div>
+              <div class="tile is-ours">
+                <div class="tile-media"><video id="scOurs" muted playsinline preload="auto"></video></div>
+                <div class="tile-foot"><span>GRIT (Ours)</span><span class="tile-cond">Generated</span></div>
+              </div>
+            </div>
+
+            <div class="transport">
+              <button id="scPlay" class="play-btn" type="button" aria-label="Play or pause">
+                <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              </button>
+              <input id="scScrubber" class="scrubber" type="range" min="0" max="1000" value="0" aria-label="Seek showcase video">
+              <output id="scTime" class="time-readout">0.0s / 0.0s</output>
+            </div>
+
+            <p id="scNote" class="stage-note"></p>
+          </div>
+
+          <div id="scThumbs" class="thumb-grid" role="list" aria-label="Showcase scenes"></div>
+        </div>
+
+        <!-- All 8 Stacked View -->
+        <div id="scAllWrap" class="stack-list" hidden></div>
+      </div>
+    </section>
+
+    <!-- Wide TL;DR & Abstract -->
+    <section id="abstract" class="sec">
+      <div class="wrap-wide">
+        <div class="tldr-bar">
+          <span class="tldr-label">TL;DR</span>
+          <p>
+            <strong>GRIT</strong> regularizes intermediate DiT features with lightweight pose and camera readout heads during training, then discards them at inference—achieving accurate character and camera motion transfer from raw RGB video alone.
+          </p>
+        </div>
+
+        <h2 class="abstract-head">Abstract</h2>
+        <p class="abstract-body">
+          Transferring human performance and camera movement to a novel character and scene is challenging because character actions and camera motion are inherently coupled in image space. Geometry-conditioned methods enforce explicit motion constraints but suffer when external pose or mask estimators fail under occlusion, rapid motion, or non-humanoid subjects. Conversely, recent RGB-driven in-context methods avoid external extractors, yet lack explicit geometric constraints—frequently causing camera drift or inaccurate actions. <strong>GRIT</strong> bridges both worlds by introducing multi-layer geometric readouts that predict 2D human poses and relative 3D camera trajectories from intermediate Diffusion Transformer features. Using a two-stage <em>readout-then-regularize</em> strategy, we first train the readouts on a frozen backbone, then freeze them to regularize backbone fine-tuning alongside flow matching, and discard them entirely at inference. Supported by <strong>GRIT-Pairs</strong> (35,000 cross-identity video pairs) and <strong>GRIT-Bench</strong> (192 evaluation pairs), GRIT achieves state-of-the-art performance across perceptual quality, 3D pose accuracy, and camera trajectory fidelity.
+        </p>
+      </div>
+    </section>
+
+    <!-- Side-by-Side Comparisons (8 Cases) -->
+    <section id="comparisons" class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Side-by-Side Comparisons</h2>
+            <p class="sec-desc">Synchronized comparisons against pose-driven and RGB-driven baselines on GRIT-Bench.</p>
+          </div>
+          <div class="seg" role="group" aria-label="Comparison playback speed">
+            <button type="button" data-comp-rate="0.5">0.5×</button>
+            <button type="button" class="active" data-comp-rate="1">1×</button>
+          </div>
+        </div>
+
+        <div id="caseChips" class="chip-bar" role="tablist" aria-label="Comparison cases"></div>
+
+        <div class="stage-card">
+          <div class="stage-top">
+            <h3 id="stageTitle"></h3>
+            <div class="stage-nav">
+              <span id="stageCount" class="stage-idx">01 / 08</span>
+              <button id="prevCase" class="icon-btn" type="button" aria-label="Previous case">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button id="nextCase" class="icon-btn" type="button" aria-label="Next case">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="videoGrid" class="video-grid cols-4"></div>
+
+          <div class="transport">
+            <button id="playToggle" class="play-btn" type="button" aria-label="Play or pause">
+              <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            </button>
+            <input id="scrubber" class="scrubber" type="range" min="0" max="1000" value="0" aria-label="Seek comparison videos">
+            <output id="timeOut" class="time-readout">0.0s / 0.0s</output>
+          </div>
+
+          <p id="stageNote" class="stage-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Method -->
+    <section id="method" class="sec">
+      <div class="wrap-wide">
+        <div class="sec-head">
+          <div>
+            <h2>How GRIT Works</h2>
+            <p class="sec-desc">Training-time geometric regularization on Wan2.1-I2V-14B with zero inference overhead.</p>
+          </div>
+        </div>
+
+        <figure class="fig-plate">
+          <button class="fig-zoom" type="button" data-zoom-src="assets/figures/grit_method.webp" data-zoom-cap="Overview of GRIT: (a) Wan2.1-14B in-context generation backbone, (b) multi-layer pose and camera readout heads, and (c) two-stage readout-then-regularize training.">
+            <img src="assets/figures/grit_method.webp" alt="GRIT Method Architecture" loading="lazy">
+          </button>
+          <figcaption class="fig-cap">
+            <span><strong>Method Overview.</strong> Multi-layer DiT features are fused into separate 2D pose and SE(3) camera readout heads, trained in Stage 1 and frozen in Stage 2 to regularize the backbone.</span>
+            <span class="fig-hint">Click to enlarge</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Dataset & Benchmark -->
+    <section id="dataset" class="sec">
+      <div class="wrap-wide">
+        <div class="sec-head">
+          <div>
+            <h2>GRIT-Pairs &amp; GRIT-Bench</h2>
+            <p class="sec-desc">35,000 cross-identity training pairs (GRIT-Pairs) and 192 disjoint test pairs (GRIT-Bench).</p>
+          </div>
+          <button id="dsPlayAll" class="pill-btn ds-toggle-btn" type="button">Pause Previews</button>
+        </div>
+
+        <figure class="fig-plate">
+          <button class="fig-zoom" type="button" data-zoom-src="assets/figures/grit_pipeline.webp" data-zoom-cap="GRIT-Pairs cross-identity dataset construction pipeline combining real-world reenactment, pose-driven synthesis, and Unreal Engine rendering.">
+            <img src="assets/figures/grit_pipeline.webp" alt="GRIT-Pairs Data Construction Pipeline" loading="lazy">
+          </button>
+          <figcaption class="fig-cap">
+            <span><strong>Data Pipeline.</strong> Three complementary sources unified through quality filtering, VLM captioning, and pose/camera annotation.</span>
+            <span class="fig-hint">Click to enlarge</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Orbital Donut Hub + Compact Paired Video Clusters -->
+      <div class="wrap">
+        <div class="dataset-hub" id="datasetHub">
+          <!-- Left Cluster: Real-World Reenactment (aligned to left blue arc) -->
+          <div class="ds-cluster" data-cluster="real">
+            <div class="cluster-head">
+              <div class="cluster-title">
+                <i class="swatch cb-real"></i>
+                <strong>Real-World Reenactment</strong>
+                <span class="cluster-stat">10,000 · 28.6%</span>
+              </div>
+              <div class="cluster-nav">
+                <span id="dsPageReal" class="stage-idx">1–2 / 6</span>
+                <button class="mini-btn" type="button" data-cluster-nav="real" data-dir="-1" aria-label="Previous real-world pairs">‹</button>
+                <button class="mini-btn" type="button" data-cluster-nav="real" data-dir="1" aria-label="Next real-world pairs">›</button>
+              </div>
+            </div>
+            <div id="dsGridReal" class="cluster-pairs"></div>
+          </div>
+
+          <!-- Center Big Donut Chart -->
+          <div class="hub-center">
+            <div class="big-donut-wrap">
+              <svg class="big-donut-svg" viewBox="0 0 220 220" role="img" aria-label="GRIT-Pairs 35,000 composition: 42.9% Synthetic, 28.6% Unreal Engine, 28.6% Real-World">
+                <!-- Rotated -115.7deg so: Right=Synthetic, Bottom=UE (centered at 6:00), Left=Real-World -->
+                <g transform="rotate(-115.7 110 110)">
+                  <circle class="big-slice" data-hover-cluster="synthetic" cx="110" cy="110" r="82" stroke="#1d1d1f" stroke-dasharray="216.8 515.22" stroke-dashoffset="0"/>
+                  <circle class="big-slice" data-hover-cluster="ue" cx="110" cy="110" r="82" stroke="#86868b" stroke-dasharray="143.2 515.22" stroke-dashoffset="-220.81"/>
+                  <circle class="big-slice" data-hover-cluster="real" cx="110" cy="110" r="82" stroke="#0066cc" stroke-dasharray="143.2 515.22" stroke-dashoffset="-368.02"/>
+                </g>
+              </svg>
+              <div class="big-donut-center">
+                <strong>35,000</strong>
+                <span>GRIT-Pairs</span>
+              </div>
+            </div>
+
+            <div class="hub-legend">
+              <div class="hub-leg-item" data-hover-cluster="real">
+                <span><i class="swatch cb-real"></i>Real-World</span>
+                <strong>28.6%</strong>
+              </div>
+              <div class="hub-leg-item" data-hover-cluster="synthetic">
+                <span><i class="swatch cb-synth"></i>Synthetic</span>
+                <strong>42.9%</strong>
+              </div>
+              <div class="hub-leg-item" data-hover-cluster="ue">
+                <span><i class="swatch cb-ue"></i>Unreal Engine</span>
+                <strong>28.6%</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Cluster: Pose-Driven Synthesis (aligned to right charcoal arc) -->
+          <div class="ds-cluster" data-cluster="synthetic">
+            <div class="cluster-head">
+              <div class="cluster-title">
+                <i class="swatch cb-synth"></i>
+                <strong>Pose-Driven Synthesis</strong>
+                <span class="cluster-stat">15,000 · 42.9%</span>
+              </div>
+              <div class="cluster-nav">
+                <span id="dsPageSynthetic" class="stage-idx">1–2 / 4</span>
+                <button class="mini-btn" type="button" data-cluster-nav="synthetic" data-dir="-1" aria-label="Previous synthetic pairs">‹</button>
+                <button class="mini-btn" type="button" data-cluster-nav="synthetic" data-dir="1" aria-label="Next synthetic pairs">›</button>
+              </div>
+            </div>
+            <div id="dsGridSynthetic" class="cluster-pairs"></div>
+          </div>
+
+          <!-- Bottom Cluster: Unreal Engine Renders (aligned to bottom slate arc) -->
+          <div class="ds-cluster ds-cluster-bottom" data-cluster="ue">
+            <div class="cluster-head">
+              <div class="cluster-title">
+                <i class="swatch cb-ue"></i>
+                <strong>Unreal Engine Renders</strong>
+                <span class="cluster-stat">10,000 · 28.6% · Exact 3D Pose &amp; Camera GT</span>
+              </div>
+              <div class="cluster-nav">
+                <span id="dsPageUe" class="stage-idx">1–2 / 4</span>
+                <button class="mini-btn" type="button" data-cluster-nav="ue" data-dir="-1" aria-label="Previous UE pairs">‹</button>
+                <button class="mini-btn" type="button" data-cluster-nav="ue" data-dir="1" aria-label="Next UE pairs">›</button>
+              </div>
+            </div>
+            <div id="dsGridUe" class="cluster-pairs cluster-pairs-wide"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact GRIT-Bench Bar -->
+      <div class="wrap-wide">
+        <div class="bench-strip">
+          <div class="bench-strip-head">
+            <strong>GRIT-Bench</strong>
+            <span>192 disjoint test pairs</span>
+          </div>
+          <div class="comp-bar" aria-label="GRIT-Bench breakdown">
+            <span class="cb-real" style="width: 41.67%"></span>
+            <span class="cb-synth" style="width: 34.90%"></span>
+            <span class="cb-ue" style="width: 23.43%"></span>
+          </div>
+          <div class="compact-legend">
+            <span><i class="swatch cb-real"></i>Real-World Film · <strong>80</strong> (41.7%)</span>
+            <span><i class="swatch cb-synth"></i>High-Dynamic Action · <strong>67</strong> (34.9%)</span>
+            <span><i class="swatch cb-ue"></i>UE Camera Trajectories · <strong>45</strong> (23.4%)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quantitative Results -->
+    <section id="experiments" class="sec">
+      <div class="wrap-wide">
+        <div class="sec-head">
+          <div>
+            <h2>Quantitative Results</h2>
+            <p class="sec-desc">Benchmarked on GRIT-Bench across VLM perceptual quality, 3D pose (NLF), and camera trajectory (ViPE).</p>
+          </div>
+          <div id="tableTabs" class="seg" role="tablist" aria-label="Result tables"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="booktabs">
+            <thead id="benchHead"></thead>
+            <tbody id="benchBody"></tbody>
+          </table>
+        </div>
+        <p id="benchCaption" class="table-note"></p>
+        <p class="metric-legend">
+          <strong>VQ / TC / AC / MA / CF:</strong> Visual Quality, Temporal &amp; Appearance Consistency, Motion Accuracy, Camera Following. &nbsp;
+          <strong>MBAE / VelCorr / MPJPE:</strong> 3D bone angle (°), velocity correlation, joint error. &nbsp;
+          <strong>RotErr / RRE / RTE / TransErr:</strong> Global &amp; local (adaptive window) camera rotation (°) and translation errors.
+        </p>
+      </div>
+    </section>
+
+    <!-- BibTeX -->
+    <section id="bibtex" class="sec">
+      <div class="wrap-wide">
+        <div class="sec-head">
+          <div>
+            <h2>Citation</h2>
+            <p class="sec-desc">If you find our work helpful for your research, please consider citing our paper:</p>
+          </div>
+        </div>
+
+        <div class="bib-box">
+          <div class="bib-bar">
+            <span>grit.bib</span>
+            <button id="copyBib" class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code id="bibCode">@article{liu2026grit,
+  title   = {GRIT: Geometry-Regularized In-Context Transfer of Character and Camera Motion},
+  author  = {Zeming Liu and Haoxue Wu and Jie Ma and Jun Liang and Chuhua Xian and Shengfeng He and Jing Li},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="assets/favicon.svg" alt="" height="21">
+        <span>GRIT · Geometry-Regularized In-Context Transfer of Character and Camera Motion</span>
+      </div>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lbCap">
+    <div class="lb-top">
+      <div class="seg">
+        <button type="button" class="active" data-lb="fit">Fit</button>
+        <button type="button" data-lb="full">100%</button>
+      </div>
+      <button id="lbClose" class="icon-btn" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="lb-body"><img id="lbImg" alt=""></div>
+    <p id="lbCap" class="lb-cap"></p>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
